@@ -3,132 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Preview page for the Association Management Platform.">
-  <title>Association Management Platform Preview · Kajetan Karbowski</title>
+  <meta name="description" content="Explore the Association Management Platform through a fictional association, from publishing an event to checking in attendees.">
+  <title>Association Management Platform Demo · Kajetan Karbowski</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="portfolio.css?v=maintenance-1">
   <link rel="stylesheet" href="experiment.css?v=maintenance-1">
   <style>
-    .demo-shell { width: min(100%, 1200px); margin-inline: auto; }
+    .demo-shell { width: min(100%, 1160px); margin-inline: auto; }
     .demo-nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 6px 20px;
-      padding: 8px 2px 18px;
-      color: var(--accent);
-      font: 500 .88rem/1.5 var(--prose);
+      gap: 8px 20px;
+      padding: 8px 4px 18px;
+      font-size: .9rem;
     }
-    .demo-nav a { padding-block: 6px; }
-    [data-theme="dark"] .demo-nav { color: #fff; }
-    .demo-hero, .demo-walkthrough, .demo-contact {
-      font: 400 1.05rem/1.55 var(--prose);
-    }
+    .demo-nav a { padding-block: 4px; }
+    [data-theme="dark"] :is(.demo-nav, .demo-footer) { color: #fff; }
+    .demo-hero, .demo-workflow, .demo-features { padding: clamp(20px, 4vw, 48px); }
     .demo-hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      padding: clamp(30px, 7vw, 108px) clamp(23px, 6vw, 88px);
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 16px;
       background: var(--panel);
     }
-    .demo-hero::before {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      inset: 0 0 0 46%;
-      background:
-        radial-gradient(circle, var(--accent) .7px, transparent 1.2px) 0 0 / 8px 8px,
-        linear-gradient(130deg, transparent, var(--accent-wash));
-      mask-image: radial-gradient(ellipse at 100% 65%, black, transparent 75%);
-      opacity: .7;
+    .demo-status {
+      color: var(--accent);
+      font: 500 .75rem/1.5 var(--mono);
     }
-    .demo-shell .demo-hero h1 {
-      margin-block: 10px 12px;
-      font-family: var(--prose);
-      font-weight: 650;
-      font-size: clamp(2.8rem, 8.5vw, 7.1rem);
-      line-height: .97;
+    .demo-hero h1 {
+      margin-block: 8px 16px;
+      font-size: clamp(2.15rem, 3.8vw, 3.65rem);
+      line-height: 1.02;
+      letter-spacing: -.042em;
+      overflow-wrap: anywhere;
     }
-    .demo-type { color: var(--accent); font: 550 .85rem/1.4 var(--prose); }
-    .demo-hero .demo-lead { max-width: 36ch; font-size: clamp(1.1rem, 2.2vw, 1.55rem); color: var(--muted); }
+    .demo-lead {
+      max-width: 46ch;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.65vw, 1.22rem);
+      line-height: 1.5;
+    }
+    .demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-block: 20px 14px; }
     .demo-cta {
       display: inline-flex;
-      gap: 10px;
       align-items: center;
-      padding: 11px 16px;
-      border-radius: 8px;
+      padding: 10px 15px;
+      border-radius: 6px;
       background: var(--accent);
       color: var(--panel);
-      font: 600 .88rem/1.4 var(--prose);
+      font-weight: 650;
       text-decoration: none;
     }
     .demo-cta:hover { text-decoration: underline; }
-    .demo-hero .demo-cta { margin-top: 24px; }
-    .demo-walkthrough { padding: clamp(24px, 5vw, 66px) 0; scroll-margin-top: 20px; }
-    .demo-shell :is(.demo-walkthrough, .demo-contact) h2 {
-      margin-bottom: 8px;
-      font: 650 clamp(1.45rem, 3vw, 2.35rem)/1.15 var(--prose);
-      letter-spacing: -.025em;
+    .demo-mobile-button {
+      padding: 9px 13px;
+      border-radius: 6px;
+      font-weight: 650;
     }
-    .demo-stage {
-      display: grid;
-      place-items: center;
-      min-height: clamp(160px, 36vw, 360px);
-      margin-top: 17px;
-      padding: 24px;
-      border: 1px dashed var(--control-line);
-      border-radius: 14px;
-      background: var(--raised);
-      color: var(--muted);
-      text-align: center;
+    .demo-phone {
+      width: min(406px, calc(100% - 16px));
+      max-width: none;
+      max-height: calc(100dvh - 16px);
+      padding: 0;
+      border: 1px solid var(--control-line);
+      border-radius: 15px;
+      background: var(--panel);
+      color: var(--ink);
     }
-    .demo-contact {
+    .demo-phone::backdrop { background: rgb(20 18 20 / 65%); }
+    .demo-phone-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px 20px;
-      margin-bottom: 16px;
-      padding: clamp(18px, 3.5vw, 36px);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--accent-wash);
+      gap: 6px 12px;
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
     }
-    .demo-contact h2 { margin: 0; }
+    .demo-phone-header button { border-radius: 6px; }
+    .demo-phone iframe {
+      display: block;
+      width: calc(100% - 14px);
+      height: min(760px, calc(100dvh - 78px));
+      margin: 0 auto 7px;
+      border: 0;
+      background: #f7f5f1;
+    }
+    .demo-note, .demo-figure figcaption { color: var(--muted); font-size: .86rem; }
+    .demo-figure { margin: 0; min-width: 0; }
+    .demo-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 9px; }
+    .demo-figure figcaption { margin-top: 6px; }
+    .demo-workflow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); gap: 24px 44px; align-items: center; }
+    [data-theme="dark"] .demo-workflow {
+      margin-block: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+    .demo-shell h2 { font-size: clamp(1.55rem, 2.8vw, 2.2rem); line-height: 1.15; letter-spacing: -.025em; }
+    .demo-steps { display: grid; gap: 10px; padding-left: 1.7rem; margin-block: 15px 0; }
+    .demo-steps li { padding-left: 4px; }
+    .demo-steps li::marker { color: var(--accent); font-weight: 650; }
+    .demo-steps span { display: block; color: var(--muted); }
+    .demo-scanner { width: min(100%, 200px); justify-self: center; }
+    .demo-features { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 18px 26px;
+      margin-block: 22px;
+      padding: 0;
+      list-style: none;
+    }
+    .demo-grid li { border-top: 1px solid var(--rule); padding-top: 10px; }
+    .demo-grid h3 { margin-bottom: 4px; font-size: 1.05rem; }
+    .demo-grid p { color: var(--muted); }
+    .demo-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 18px; padding: 20px 4px; }
+    @media (max-width: 680px) {
+      .demo-hero, .demo-workflow { grid-template-columns: minmax(0, 1fr); }
+      .demo-scanner { justify-self: start; }
+    }
   </style>
 </head>
 <body>
   <div class="portfolio" data-design="experimental" data-theme="light">
     <div class="demo-shell">
-      <nav class="demo-nav" aria-label="Return links">
+      <nav class="demo-nav" aria-label="Portfolio">
         <a href="./?section=projects&amp;project=amp" data-portfolio-link><span aria-hidden="true">←</span> Back to project</a>
         <a href="./" data-portfolio-link>Back to home</a>
       </nav>
       <main>
         <header class="demo-hero">
-          <p class="demo-type">Product preview</p>
-          <h1>Association Management Platform</h1>
-          <p class="demo-lead">An independent association management product. The Polish Student Association Groningen is the first client.</p>
+          <div>
+            <p class="demo-status">In production · First client: PSAG</p>
+            <h1>Association Management Platform</h1>
+            <p class="demo-lead">Run a student association’s public website, membership and events from one platform, with dedicated workspaces for committees and the board.</p>
+            <div class="demo-actions">
+              <a class="demo-cta" href="./tools/amp/#/guide">Start the guided demo</a>
+              <a href="./tools/amp/">Browse the fictional association</a>
+              <button class="demo-mobile-button" type="button" id="open-mobile-view">Open mobile view</button>
+            </div>
+            <p class="demo-note">The demo uses fictional data and simulated payments and email. Changes stay in your browser and can be reset.</p>
+          </div>
+          <figure class="demo-figure">
+            <img src="assets/research/amp/public-site.webp" width="1440" height="1000" alt="The Lumen Campus Society homepage with public navigation, event listings and a membership application link">
+            <figcaption>Lumen Campus Society in AMP’s visitor view.</figcaption>
+          </figure>
         </header>
-        <section class="demo-walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
-          <h2 id="walkthrough-title">Product walkthrough</h2>
-          <div class="demo-stage"><p>A standalone product demo is planned.</p></div>
+        <section class="demo-workflow" aria-labelledby="walkthrough">
+          <div>
+            <h2 id="walkthrough">From event draft to attendance</h2>
+            <ol class="demo-steps">
+              <li><strong>Committee organiser</strong><span>Set the event audience and ticket capacity, then save the draft.</span></li>
+              <li><strong>Board publisher</strong><span>Review and publish the event to the public site and calendar.</span></li>
+              <li><strong>Member</strong><span>Register for a place and open the ticket on your phone.</span></li>
+              <li><strong>Committee organiser</strong><span>Scan the QR code or enter it manually to record attendance.</span></li>
+            </ol>
+          </div>
+          <figure class="demo-figure demo-scanner">
+            <a href="assets/research/amp/check-in.webp" aria-label="Open full-size mobile check-in screenshot">
+              <img src="assets/research/amp/check-in.webp" width="390" height="844" loading="lazy" alt="Mobile ticket scanner with a camera option and a form for entering a check-in code">
+            </a>
+            <figcaption>Mobile check-in in the organiser view.</figcaption>
+          </figure>
         </section>
-        <section class="demo-contact" aria-labelledby="demo-contact-title">
-          <h2 id="demo-contact-title">Interested in the platform?</h2>
-          <a class="demo-cta" href="./?section=contact" data-portfolio-link>Get in touch <span aria-hidden="true">→</span></a>
+        <section class="demo-features" aria-labelledby="features">
+          <h2 id="features">What associations can manage</h2>
+          <ul class="demo-grid">
+            <li><h3>Website and community</h3><p>Publish pages and documents, share galleries, and review member contributions to the public Wiki and FAQ.</p></li>
+            <li><h3>Membership</h3><p>Review applications and give members a portal for their membership card, benefits, points and tickets.</p></li>
+            <li><h3>Events and programmes</h3><p>Plan the calendar, set ticket eligibility and capacity, and track registrations and attendance.</p></li>
+            <li><h3>Committee work</h3><p>Schedule meetings, record minutes and decisions, assign tasks and share files within each committee’s permissions.</p></li>
+            <li><h3>Finance and reporting</h3><p>Reconcile payments and refunds, manage merchandise and points rewards, and review membership and event analytics.</p></li>
+            <li><h3>Communication</h3><p>Send transactional email for events and orders, and surface updates through the member inbox and notifications.</p></li>
+          </ul>
+          <a href="./tools/amp/coverage.html">See which features you can try in the demo</a>
         </section>
       </main>
+      <dialog class="demo-phone" id="mobile-view" aria-labelledby="mobile-view-title">
+        <form class="demo-phone-header" method="dialog">
+          <strong id="mobile-view-title">AMP mobile view</strong>
+          <button autofocus>Close mobile view</button>
+        </form>
+        <iframe title="Interactive AMP phone preview" allow="camera 'self'" data-src="./tools/amp/"></iframe>
+      </dialog>
+      <footer class="demo-footer">
+        <a href="https://psag.nl/">Visit Polish Student Association Groningen</a>
+        <a href="./?section=contact" data-portfolio-link>Get in touch</a>
+      </footer>
     </div>
   </div>
   <script>
     const preferences = new URLSearchParams(location.search);
+    const mobileView = document.querySelector('#mobile-view');
+    const mobileFrame = mobileView.querySelector('iframe');
+    document.querySelector('#open-mobile-view').addEventListener('click', () => {
+      if (!mobileFrame.hasAttribute('src')) mobileFrame.src = mobileFrame.dataset.src;
+      mobileView.showModal();
+    });
     if (preferences.get('theme') === 'dark') document.querySelector('.portfolio').dataset.theme = 'dark';
     for (const link of document.querySelectorAll('[data-portfolio-link]')) {
       const destination = new URL(link.href);
-      for (const key of ['role', 'theme', 'photo']) {
+      for (const key of ['role', 'theme', 'photo', 'highlight-projects', 'highlight-experience']) {
         if (preferences.has(key)) destination.searchParams.set(key, preferences.get(key));
       }
       link.href = destination;

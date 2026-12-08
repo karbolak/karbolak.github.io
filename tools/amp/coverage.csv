@@ -1,0 +1,62 @@
+ID,Group,Product capability,Product status,Demo coverage,Static route,Notes
+PUB-01,Public website,Homepage and discovery hubs,Implemented,Interactive,/,"Fictional homepage, discovery hubs and published content updates."
+PUB-02,Public website,"Association, contact, board and committee profiles",Implemented,Simulated,/about,Published association pages and a Board-view committee roster. Full contact and profile directories remain outside the static demo.
+PUB-03,Public website,Site controls and first-client branding,Implemented,Simulated,/manage/content/home,Fictional theme and editable homepage. Installation controls and provider configuration remain outside this build.
+PUB-04,Public website,"Legal, cookies and public accessibility",Implemented,Engineering,,"Accessible responsive UI, browser data notice and reset. Production legal copy and policy configuration are installation-specific."
+CMS-01,Editorial content,Page composer and placement,Implemented,Interactive,/manage/content,"Board can create pages, add, edit, move and remove text blocks, preview, publish and return to draft."
+CMS-02,Editorial content,Documents and portable editorial content,Implemented,Simulated,/manage/storage,Local PDF and text file handling. Production page-layout transfer and document publishing are outside the static demo.
+MEM-01,Accounts and membership,"Sign in, activate and recover account",Implemented,Simulated,/guide,"Instant fictional persona selection replaces live login, activation and recovery."
+MEM-02,Accounts and membership,Application and review,Implemented,Simulated,/join,"Submit a fictional membership application, review as Board, and see approval reflected in Members and application status."
+MEM-03,Accounts and membership,"Membership periods, benefits and fees",Implemented,Simulated,/my/membership,"A fictional active card, benefits and expiry. Annual renewal and fee configuration remain outside the static demo."
+MEM-04,Accounts and membership,Profile and account self-service,Implemented,Engineering,,Fictional role selection avoids collecting account credentials or personal profile details.
+MEM-05,Accounts and membership,"Member directory, account creation and invitations",Implemented,Simulated,/manage/members,Board can browse synthetic membership records. Real account creation and invitations remain outside this build.
+MEM-06,Accounts and membership,"Member import, exports and historical transfer",Implemented,Excluded,,Bulk transfer and export intentionally omitted to avoid collecting personal data.
+MEM-07,Accounts and membership,"Points, participation and digital card",Implemented,Simulated,/my/points,Card and participation ledger connect check-in and Rewards to browser-local points.
+MEM-08,Accounts and membership,"Email, data privacy and lifecycle controls",Implemented,Excluded,,"Private identity, status and security operations require production authentication and guarded administration."
+EVT-01,Events and calendar,"Event discovery, search and archive",Implemented,Interactive,/events,"Public event search, detail and archive with links from homepage and calendar."
+EVT-02,Events and calendar,"Draft, review, graphics and publication",Implemented,Simulated,/manage/events,"Committee draft and ticket editing, Board publication, and public updates. Artwork uses packaged assets."
+EVT-03,Events and calendar,"Capacity, registration and tickets",Implemented,Simulated,/events,"Capacity, member eligibility, free booking, simulated payment and local tickets."
+EVT-04,Events and calendar,Guest registration and receipt recovery,Implemented,Simulated,/events,Guest booking for eligible published events and local guest tickets. Email receipt recovery remains outside this build.
+EVT-05,Events and calendar,"Attendance, camera scanning and reversal",Implemented,Simulated,/manage/events/paper-and-ink/scan,Real camera UI and QR generation with a local validation and attendance ledger. Check-in reversal remains outside this build.
+EVT-06,Events and calendar,Staff-issued tickets and offline evidence,Implemented,Engineering,,Manual issuance and immutable offline evidence are native product workflows. Static check-in uses seeded or locally issued tickets.
+CAL-01,Events and calendar,Public and personalised calendar,Implemented,Simulated,/calendar,Published events and calendar entries appear in one list. Personal calendar exports remain outside this build.
+CAL-02,Events and calendar,Programme planning,Implemented,Simulated,/programme,"Organisers can edit, draft and confirm dates for the public programme."
+MTG-01,Internal operations,"Meeting schedule, recurrence and archive",Implemented,Simulated,/manage/meetings,Schedule and browse scoped fictional meetings. Recurrence and archive filters remain outside this build.
+MTG-02,Internal operations,"Agenda, attendance, minutes, decisions and tasks",Implemented,Simulated,/manage/meetings/open-night,"Agenda editing, minutes draft/publication, decisions and assignee task completion. Attendance roll call remains outside this build."
+FIN-01,Finance and commerce,Stripe checkout and signed fulfilment,Implemented,Simulated,/events/listening-room,"Local success, fail or cancel with receipts and ticket fulfilment. The production signed webhook is documented separately."
+FIN-02,Finance and commerce,"Finance ledger, refunds and reconciliation",Implemented,Simulated,/manage/payments,Local payments and door-sale ledger with reconciliation status. No live payment or refund is processed.
+FIN-03,Finance and commerce,Offline and door-sales reconciliation,Implemented,Simulated,/manage/payments,Seeded fictional offline entries can be reconciled. Provider evidence is illustrative.
+FIN-04,Finance and commerce,"Money merch catalogue, variants, stock and collection",Implemented,Simulated,/merch,"Money catalogue, local checkout and stock edits. Physical collection occurs outside the demo."
+FIN-05,Finance and commerce,Points Rewards store and redemption,Implemented,Simulated,/rewards,"Reserve Points Rewards, debit the points ledger and observe stock changes."
+COM-01,Communication,"In-app inbox, notices and routing",Implemented,Simulated,/my/notifications,Board posts a local notice; the member sees it and can mark it read. Booking and check-in create notices.
+COM-02,Communication,"Transactional email, queue and provider feedback",Implemented,Simulated,/my/mail,Checkout queues a preview with a simulated capture state. No email leaves the device.
+COM-03,Communication,Web Push lifecycle,Implemented,Engineering,,Real Web Push needs browser opt-in and a configured worker. The static demo shows in-app notices.
+COM-04,Communication,WhatsApp onboarding and external links,Implemented,Excluded,,Third-party onboarding links are out of scope for the self-contained demo.
+ADM-01,Association administration,Member dashboard and Manage hub,Implemented,Interactive,/my,Responsive member dashboard and scope-dependent Manage navigation.
+ADM-02,Association administration,"Committee, terms, roles and delegated tools",Implemented,Simulated,/manage/committees,Committee assignments and scoped routes can be explored. Static UI scopes illustrate production server policy.
+ADM-03,Association administration,Analytics and data exports,Implemented,Simulated,/manage/analytics,Counts and attendance visualization are computed from fictional records. Bulk export is excluded.
+ADM-04,Association administration,Private administration and person audit,Implemented,Excluded,,Protected platform and personal diagnostics are outside the public demo.
+ADM-05,Association administration,Support reports and issue integration,Implemented,Engineering,,Production issue reporting is gated. The static build makes no issue-tracker requests.
+CMT-01,Community,Advisors directory and controlled contact,Implemented,Engineering,,Advisor directory and controlled contact belong to the native product. Fictional About pages cover public content.
+CMT-02,Community,Photo galleries and external albums,Implemented,Interactive,/gallery,Packaged original gallery illustrations. No external album or real-client photographs.
+CMT-03,Community,Sticker map and moderation,Implemented,Excluded,,"The static demo leaves out geolocation, map services and moderation inputs."
+WIK-01,Community Wiki,Public topic and article discovery,Implemented,Interactive,/community/wiki,Visitors can read published guides and FAQs.
+WIK-02,Community Wiki,"Contribution, review, publication and revision restore",Implemented,Simulated,/community/wiki/mine,Member drafts and submits; Board publishes or requests changes. Production revision history and restore remain outside this build.
+WIK-03,Community Wiki,Public FAQ and private question workflow,Implemented,Simulated,/community/wiki,Public FAQ and a contributor draft/review path. The native question workflow has additional rules.
+STO-01,Media and storage,Guarded media processing and delivery,Implemented,Simulated,/manage/storage,"Browser-local image and text preview, uploads and downloads. Production guarded media processing and S3 are documented separately."
+STO-02,Media and storage,"Committee files, folders, ZIP and archive",Implemented,Simulated,/manage/storage,"Create folders and subfolders, upload, move, preview, download, archive and restore files. No bulk ZIP action."
+STO-03,Media and storage,Personal boxes and revocable sharing,Implemented,Simulated,/manage/storage,"Personal boxes and browser-local, member-only share links with revocation."
+STO-04,Media and storage,"Quota, capacity, allowances and storage health",Implemented,Simulated,/manage/storage,Per-file and total browser caps with visible usage; no operator capacity controls.
+STO-05,Media and storage,Protected application attachment index,Implemented,Engineering,,Native protected attachment index belongs to the server-backed application. Static storage covers selected user workflows.
+MOB-01,Mobile web,Responsive navigation and interactions,Implemented,Interactive,/my,Responsive navigation and key member and organiser routes with shared AMP components.
+MOB-02,Mobile web,Camera QR and location-assisted inputs,Implemented,Interactive,/manage/events/paper-and-ink/scan,Camera QR decoding on supported secure origins plus manual entry; geolocation is excluded.
+MOB-03,Mobile web,Install guidance and limited offline fallback,Implemented,Engineering,,Production install and limited offline UI are separate. This demo has no service worker or native app.
+OPS-01,Operations,"Container release, migration and controlled update",Implemented,Engineering,,"Current production architecture uses versioned CI, an immutable image, explicit migrations and Compose."
+OPS-02,Operations,"Encrypted backup, retention and restore",Implemented,Engineering,,"Production recovery combines consistent SQLite snapshots, private media evidence and encrypted restic storage."
+OPS-03,Operations,"Health, logging, telemetry and maintenance controls",Implemented,Excluded,,Host and person diagnostics remain private.
+OPS-04,Operations,"Delivery worker, integration gates and credentials",Implemented,Engineering,,Production delivery is separately gated. Static simulations have no real provider credentials or network dispatch.
+OPS-05,Operations,Historical standalone migration and data continuity,Implemented,Engineering,,Current SQLite architecture supersedes the historical PostgreSQL stack; migration mechanisms remain private.
+OPS-06,Operations,Local synthetic demo and acceptance tooling,Implemented,Engineering,,Static build and browser verification complement existing server-backed acceptance tests.
+GAP-01,Capability boundaries,Waitlists and automated event recurrence,Boundary,Excluded,,No general waitlist or automatically recurring public events. Recurring meetings are a distinct production workflow.
+GAP-02,Capability boundaries,"Marketing campaigns, news feeds, search and partner CRM",Boundary,Excluded,,"No general campaign manager, global search, subscribed calendar feed or sponsor CRM is demonstrated."
+GAP-03,Capability boundaries,"Commercial tenancy, native app and unrestricted sandbox",Boundary,Excluded,,"One configured installation per association. No generic SaaS provisioning, native app or full offline operation is claimed."

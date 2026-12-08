@@ -458,7 +458,7 @@ const portfolioContent = {
         "Caddy"
       ],
       "summary": "I designed and developed the Association Management Platform (AMP) and continue to maintain it. It integrates a student association’s public website, administration and email operations. The Polish Student Association Groningen (PSAG) is its first client and production deployment.",
-      "action": { "label": "View client deployment", "url": "https://psag.nl/" },
+      "action": { "label": "Launch demo", "url": "./amp-demo.html", "preserveView": true },
       "sections": [
         {
           "heading": "Production and maintenance",
@@ -475,9 +475,9 @@ const portfolioContent = {
           }
         },
         {
-          "heading": "Next steps",
+          "heading": "Try AMP",
           "paragraphs": [
-            "I plan to offer AMP to other associations. A standalone product demo is planned."
+            "Try publishing an event, booking a ticket and checking it in at the fictional Lumen Campus Society. The demo keeps changes in your browser and simulates payments and message delivery."
           ]
         }
       ]

@@ -1,0 +1,150 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./assets/ibm-plex-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+:root {
+  --lumen-ui: "IBM Plex Sans", system-ui, sans-serif;
+  --lumen-blue: #203d67;
+  --lumen-blue-dark: #172e4f;
+  --lumen-blue-light: #e6ecf5;
+  --lumen-amber: #f6c261;
+  --lumen-surface: #fff;
+  --amp-plum: var(--lumen-blue);
+  --amp-ink: #1c2837;
+  --amp-muted: #4f5c6e;
+  --amp-paper: #f2f4f7;
+  --amp-line: #cbd4e1;
+  --psag-surface: var(--lumen-surface);
+  --psag-line: var(--amp-line);
+}
+
+body {
+  font-family: var(--lumen-ui);
+}
+
+.amp-main :is(h1, h2) {
+  font-family: var(--lumen-ui);
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+
+.amp-header,
+.amp-bottom,
+.amp-bottom .amp-nav-centre,
+.amp-card,
+.amp-month,
+.amp-guide-feature,
+.amp-toolbar select {
+  background: var(--lumen-surface);
+}
+
+.amp-toolbar,
+.amp-nav a[aria-current],
+.amp-bottom a[aria-current],
+.amp-bottom .amp-nav-centre[aria-current],
+.amp-month th,
+.amp-gallery-feature {
+  background: var(--lumen-blue-light);
+  color: var(--lumen-blue-dark);
+}
+
+.amp-bottom a,
+.amp-toolbar-context .amp-portfolio-return {
+  color: var(--lumen-blue);
+}
+
+.amp-toolbar-context .amp-portfolio-return {
+  background: transparent;
+  border-color: var(--lumen-blue);
+}
+
+.amp-toolbar-context .amp-portfolio-return:hover {
+  background: var(--lumen-surface);
+}
+
+.amp-toolbar select {
+  border-color: var(--amp-line);
+}
+
+.psag-button:hover {
+  background: var(--lumen-blue-dark);
+}
+
+.amp-head-actions .psag-button,
+.amp-hero .psag-button {
+  background: var(--lumen-amber);
+  color: var(--lumen-blue-dark);
+}
+
+.amp-head-actions .psag-button:hover,
+.amp-hero .psag-button:hover {
+  background: #ebb04a;
+}
+
+.psag-button,
+.psag-control,
+.amp-nav a,
+.amp-toolbar select,
+.amp-card,
+.amp-art,
+.amp-month,
+.amp-guide-feature,
+.amp-calendar-callout {
+  border-radius: 4px;
+}
+
+:focus-visible {
+  outline-color: var(--lumen-blue);
+}
+
+.amp-hero-band {
+  min-height: 0;
+  border-bottom: 1px solid var(--amp-line);
+}
+
+.amp-hero-pattern,
+.amp-hero-seal {
+  display: none;
+}
+
+.amp-hero {
+  padding-block: clamp(12px, 3.5vw, 46px);
+}
+
+.amp-hero h1 {
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.amp-hero-copy {
+  max-width: 49ch;
+  text-wrap: pretty;
+}
+
+.amp-hero-art {
+  background: var(--lumen-blue-dark);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.amp-home-section h2 {
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-weight: 700;
+}
+
+@media (width > 600px) {
+  .amp-hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .amp-month li {
+    background: var(--lumen-blue-light);
+    color: var(--lumen-blue-dark);
+  }
+}
