@@ -645,7 +645,7 @@ const portfolioContent = {
     },
     {
       "id": "ai-intake-automation",
-      "title": "AI Intake Automation — Guardrailed LLM Operations",
+      "title": "AI Intake Automation",
       "shortTitle": "AI Intake Automation",
       "kind": "Completed workflow prototype",
       "start": "2026-06",
@@ -662,20 +662,78 @@ const portfolioContent = {
         "Structured outputs",
         "Human-in-the-loop design"
       ],
-      "summary": "Built an intake prototype that drafts responses and escalates sensitive or uncertain requests to a human reviewer.",
+      "summary": "I built an n8n prototype to triage inbound requests for a fictional B2B software company. A language model proposes a route and a reply. JavaScript rules decide when a proposal needs review, when to clear the draft and when to recommend no reply.",
+      "repository": "ai-intake-automation",
       "overviewLink": { "label": "See prototype verification", "anchor": "verification" },
       "sections": [
         {
-          "heading": "Workflow",
+          "heading": "From request to decision",
           "paragraphs": [
-            "I used n8n and provider APIs to turn incoming requests into structured LLM outputs. Deterministic decision rules apply privacy and handling policies, while the model interprets requests and drafts responses. The workflow handles provider fallback and rate limits."
-          ]
+            "The same contact form can receive a sales lead, a login issue or a request for personal data. I used the model to interpret the free text and propose a classification, route, priority and draft. Each proposal is parsed and recombined with the original submission before the workflow applies policy.",
+            "The public n8n template runs a synthetic batch one item at a time, with a fixed delay between calls and up to three attempts per model call. It uses one configurable chat model. The output is a decision record for inspection, and the workflow ends before any email or CRM action."
+          ],
+          "figure": {
+            "src": "assets/research/ai-intake/workflow.svg",
+            "width": 640,
+            "height": 580,
+            "alt": "A manual batch loops over submissions. The model response is parsed and merged with the original input. JavaScript safeguards produce a decision record, and final QA summarises the batch.",
+            "caption": "The original submission travels on a parallel path so the safeguards can read it even when the model misclassifies it.",
+            "fullSize": true,
+            "source": "https://github.com/karbolak/ai-intake-automation/blob/ccb8579c13fc99de02cdbfd8d12b28fbc75a164b/workflow/n8n_workflow_template.json",
+            "sourceLabel": "n8n workflow template"
+          }
+        },
+        {
+          "heading": "How the policy decides",
+          "paragraphs": [
+            "I kept routing policy in JavaScript so I could test it with deliberately wrong model proposals. The rules inspect the original text for cases such as identifiable-data requests and login problems, restrict fields to known values and clamp scores to their expected ranges. A review record can contain a draft or require the reviewer to start from the submission.",
+            "In the privacy test, a fabricated model proposal classifies a request for identifiable contacts as an enterprise lead, with confidence 0.92 and an automatic reply. Matching the original message against the privacy terms changes the route to <code>compliance_review</code>, forces manual handling and clears the draft."
+          ],
+          "figure": {
+            "src": "assets/research/ai-intake/privacy-trace.svg",
+            "width": 640,
+            "height": 377,
+            "alt": "In synthetic case 010, the test injects an enterprise sales proposal at confidence 0.92. A request for identifiable contact details triggers compliance review, manual handling and draft removal.",
+            "caption": "Case 010 pairs a synthetic submission with an intentionally incorrect model proposal.",
+            "fullSize": true,
+            "source": "https://github.com/karbolak/ai-intake-automation/blob/ccb8579c13fc99de02cdbfd8d12b28fbc75a164b/src/deterministic_safeguards.js",
+            "sourceLabel": "Read the safeguards"
+          }
         },
         {
           "heading": "Verification",
           "paragraphs": [
-            "A regression suite covers 35 synthetic normal, edge and failure scenarios. The evidence comes from prototype testing with synthetic requests."
+            "I wrote 35 synthetic submissions and an expected-handling reference for reviewing model runs. The six automated checks below exercise the parser and policy with fixed inputs and run locally without model credentials. They demonstrate specific workflow behaviour. Measuring model accuracy would require running the batch with a configured provider and scoring the results against the reference."
+          ],
+          "table": {
+            "caption": "Automated checks against fixed inputs",
+            "columns": ["Input", "Behaviour checked"],
+            "rows": [
+              ["Personal data request", "Route to compliance, require manual review and clear the draft."],
+              ["Fleet tracking enquiry", "Classify as outside the product scope and route to the no-fit response."],
+              ["Supplier pitch", "Recommend no reply and clear the draft."],
+              ["Login failure", "Classify as urgent support and require human review."],
+              ["Short enterprise enquiry", "Require manual handling despite a high-confidence lead proposal."],
+              ["Malformed model response", "Flag the parse error and return a manual-only decision with zero confidence."]
+            ]
+          }
+        },
+        {
+          "heading": "Before deployment",
+          "paragraphs": [
+            "The privacy rules match explicit phrases and can miss paraphrases or languages outside the fixtures. Before enabling automatic replies, I would expand those cases, measure how often sensitive requests escape review, and sample proposed replies for unsupported claims. I would also minimize the personal information sent to the model provider.",
+            "With live traffic I would replace fixed pacing with a durable queue and rate-aware backoff. Each intake record would retain its policy version and review decision. Approved sends would use idempotency keys so retrying a job could not send the same message twice."
           ]
+        }
+      ],
+      "references": [
+        {
+          "label": "Inspect the six automated checks",
+          "url": "https://github.com/karbolak/ai-intake-automation/blob/ccb8579c13fc99de02cdbfd8d12b28fbc75a164b/tests/safeguards.test.js"
+        },
+        {
+          "label": "Expected outcomes for the 35 synthetic submissions",
+          "url": "https://github.com/karbolak/ai-intake-automation/blob/ccb8579c13fc99de02cdbfd8d12b28fbc75a164b/data/golden_reference.csv"
         }
       ]
     },

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="377" viewBox="0 0 640 377" role="img" aria-labelledby="title description">
+  <title id="title">Policy override for synthetic fixture case_010</title>
+  <desc id="description">The test supplies an enterprise lead proposal with confidence 0.92, a sales route, automatic reply, and a draft. The source message asks for identifiable contact details. The policy sets the route to compliance_review, the response decision to manual_only and manual_review to true, and clears the draft.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8z" fill="#43504b"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #202b27; }
+      .name { font-size: 24px; font-weight: 650; }
+      .detail { font-size: 20px; fill: #485750; }
+      .code { font: 20px ui-monospace, monospace; }
+      .line { fill: none; stroke: #43504b; stroke-width: 1.6; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="640" height="377" fill="#f8faf8"/>
+  <rect x="26" y="24" width="588" height="64" fill="#fff" stroke="#85958c" stroke-width="1.5"/>
+  <rect x="26" y="122" width="260" height="156" fill="#fff" stroke="#85958c" stroke-width="1.5"/>
+  <rect x="354" y="122" width="260" height="156" fill="#e1eee7" stroke="#40715b" stroke-width="1.5"/>
+  <path class="line" d="M484 89v32"/>
+  <path class="line" d="M287 200h66"/>
+  <path class="line" d="M484 279v27"/>
+  <rect x="354" y="307" width="260" height="48" fill="#fff" stroke="#40715b" stroke-width="1.5"/>
+  <text class="name" x="44" y="51">Synthetic request · case_010</text>
+  <text class="detail" x="44" y="75">Asks for names and contact details of individuals</text>
+  <text class="name" x="44" y="153">Injected proposal</text>
+  <text class="detail" x="44" y="184">Enterprise lead · 0.92</text>
+  <text class="code" x="44" y="216">sales_enterprise</text>
+  <text class="code" x="44" y="247">send_auto_reply</text>
+  <text class="name" x="372" y="153">Policy output</text>
+  <text class="code" x="372" y="184">compliance_review</text>
+  <text class="code" x="372" y="216">manual_only</text>
+  <text class="code" x="372" y="247">manual_review: true</text>
+  <text class="detail" x="372" y="338">Draft cleared</text>
+</svg>
