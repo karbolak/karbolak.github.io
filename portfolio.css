@@ -110,6 +110,7 @@ button[aria-expanded="true"], button[aria-pressed="true"] { background: var(--se
 .dos-themes button[aria-pressed="true"] { box-shadow: inset 0 1px 1px var(--bevel); }
 .button { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .button.primary { border-color: var(--primary); background: var(--primary); color: var(--primary-text); font-weight: 650; }
+.button.outline-button { background: transparent; }
 .dos-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -280,12 +281,11 @@ h3 { font-size: 1.12rem; line-height: 1.22; letter-spacing: -.025em; }
   background: var(--command-surface);
 }
 .tool-card h2 { margin: 0; }
+.tool-card h2 a { color: var(--accent); }
 .tool-status, .tool-note { color: var(--muted); font-size: .86rem; }
 .tool-status { margin-bottom: 4px; }
 .tool-card .tags { margin-top: 0; }
 .tool-preview { display: block; max-width: 100%; height: auto; }
-.tool-example > summary { color: var(--accent); }
-.tool-example pre { font-size: .78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .tool-actions {
   display: flex;
   flex-wrap: wrap;
@@ -330,6 +330,24 @@ h3 { font-size: 1.12rem; line-height: 1.22; letter-spacing: -.025em; }
 .detail-body section:first-child { margin-top: 24px; }
 .detail-body h2, .contact-grid h2 { margin-bottom: 8px; }
 .detail-body section p + p { margin-top: 10px; }
+.project-paper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  max-width: 73ch;
+  margin-bottom: 16px;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-wash);
+}
+.project-paper > div { flex: 1 1 21rem; }
+.project-paper h2 { margin-bottom: 4px; font-size: 1.08rem; }
+.project-paper cite { font-style: normal; }
+.project-paper p { color: var(--muted); font-size: .85rem; }
+.project-paper .button { min-height: 44px; }
 .research-figure { margin: 12px 0; }
 .research-figure img {
   display: block;
@@ -341,6 +359,14 @@ h3 { font-size: 1.12rem; line-height: 1.22; letter-spacing: -.025em; }
 .research-figure figcaption { margin-top: 6px; color: var(--muted); font-size: .9rem; }
 .research-figure figcaption a { display: inline-block; }
 .research-figure figcaption a + a { margin-inline-start: .35em; }
+.research-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 12px;
+  margin-block: 12px;
+}
+.research-gallery .research-figure { margin: 0; min-width: 0; }
+.research-gallery > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .project-example pre {
   margin: 0;
   overflow-x: auto;

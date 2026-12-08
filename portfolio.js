@@ -26,7 +26,7 @@ const roles = {
     heading: 'AI & ML',
     focus: 'ai-ml',
     headline: profile.role,
-    intro: 'I study early signals in diffusion models, use surrogate models for optimisation, and build LLM workflows with deterministic rules and human review.',
+    intro: 'I study where generative models fail and build tools to evaluate them. I also design LLM workflows that send uncertain cases to human review.',
     projects: ['diffgate', 'ai-intake-automation', 'xai-face-clustering', 'vlf-antenna', 'forescan'],
     experience: ['htsm-research'],
     skills: ['Python', 'PyTorch', 'Diffusion models', 'scikit-learn', 'SHAP', 'LLM evaluation'],
@@ -36,7 +36,7 @@ const roles = {
     heading: 'Research',
     focus: 'research',
     headline: 'MSc AI · HTSM Honours researcher',
-    intro: 'I use controlled experiments to study when diffusion trajectories reveal image quality and how physics-informed surrogates affect antenna optimisation.',
+    intro: 'I run controlled experiments to find early signs of poor image quality in diffusion models. At ASTRON, I use physics-informed models to optimise antenna designs.',
     projects: ['diffgate', 'vlf-antenna', 'doces', 'forescan', 'n1-sleep'],
     experience: ['htsm-research'],
     skills: ['Experiment design', 'Gaussian processes', 'Signal processing', 'Cross-validation', 'Gmsh/GetDP'],
@@ -46,7 +46,7 @@ const roles = {
     heading: 'Software Engineering',
     focus: 'software',
     headline: 'Software engineering · MSc AI',
-    intro: 'I develop and maintain software for student associations. I also build Python libraries, command-line tools and web applications, and test workflows through deployment or reproducible evaluation.',
+    intro: 'I build software people can use, from a deployed platform for student associations to Python tools for evaluating image generation.',
     projects: ['amp', 'diffgate', 'ai-intake-automation', 'xai-face-clustering', 'wildfire'],
     experience: ['htsm-research', 'psag-president'],
     skills: ['Python', 'FastAPI', 'Docker', 'pytest', 'Git', 'n8n'],
@@ -56,7 +56,7 @@ const roles = {
     heading: 'Education',
     focus: 'education',
     headline: 'Tutor and activities instructor · MSc AI',
-    intro: 'I tutor mathematics, physics, computing and humanities, and design collaborative learning activities. I completed the University of Groningen’s FSE Teaching Assistant Training.',
+    intro: 'I tutor mathematics, physics, computing and humanities one-to-one, adapting explanations to each learner. I also design collaborative learning activities.',
     projects: ['wildfire', 'adaptive-hri'],
     experience: ['private-tutoring', 'tdj-camp'],
     skills: ['Private tutoring', 'Gamification', 'Educational activity design', 'Python'],
@@ -248,7 +248,7 @@ function go(next, { replace = false, anchor = '' } = {}) {
 
 function projectLink(project, label = project.title, className = '') {
   const url = urlFor({ ...state, page: 'projects', project: project.id });
-  const presentation = className ? ` class="${className}" aria-label="View ${project.title}"` : '';
+  const presentation = className ? ` class="${className}" aria-label="${label}: ${project.title}"` : '';
   return `<a href="${url}" data-project="${project.id}"${presentation}>${label}</a>`;
 }
 
@@ -468,13 +468,21 @@ function projectDetail(project) {
   const [featuredReference, ...otherReferences] = project.references ?? [];
   const hasSources = otherReferences.length || project.credit;
   const overviewLink = project.overviewLink;
+  const paper = project.paper;
   const overviewActions = [
-    action && toolAction(action, true),
-    project.repository && externalLink(`${github}/${project.repository}`, 'View repository on GitHub', '', action ? '' : 'button primary'),
+    action && toolAction(action, !paper),
+    project.repository && externalLink(`${github}/${project.repository}`, 'View repository on GitHub', '', action || paper ? '' : 'button primary'),
     featuredReference && toolAction(featuredReference),
     overviewLink && `<a href="${urlFor(state, overviewLink.anchor)}" data-jump="${overviewLink.anchor}">${overviewLink.label}</a>`,
   ].filter(Boolean);
   return `<div class="project-detail">
+    ${paper ? `<section class="project-paper" aria-labelledby="paper-title">
+      <div>
+        <h2 id="paper-title"><cite>${paper.title}</cite></h2>
+        <p>${paper.citation}</p>
+      </div>
+      ${toolAction(paper, true)}
+    </section>` : ''}
     <nav class="document-index" aria-label="Project sections"></nav>
     <div class="detail-body">
       <section aria-labelledby="overview">
@@ -484,18 +492,20 @@ function projectDetail(project) {
         ${tagList(project.tags)}
         ${overviewActions.length ? `<div class="tool-actions"${hasSources ? '' : ' id="materials"'}>${overviewActions.join('')}</div>` : ''}
       </section>
-      ${(project.sections ?? []).map(({ heading, paragraphs, table, figure, example }, index) => {
+      ${(project.sections ?? []).map(({ heading, paragraphs, table, figure, figures = figure ? [figure] : [], example }, index) => {
         const id = index === 0 ? 'technical' : slug(heading);
         return `<section aria-labelledby="${id}">
           <h2 id="${id}" data-outline>${heading}</h2>
           ${paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}
-          ${figure ? `<figure class="research-figure">
+          ${figures.length ? `<div${figures.length > 1 ? ' class="research-gallery"' : ''}>
+            ${figures.map(figure => `<figure class="research-figure">
             <img src="${figure.src}" width="${figure.width}" height="${figure.height}" alt="${figure.alt}" loading="lazy">
             <figcaption>${figure.caption}
-              ${figure.fullSize ? `<a href="${figure.src}" target="_blank" rel="noopener" aria-label="Open full-size figure: ${heading} (new tab)">Full size</a>` : ''}
+              ${figure.fullSize ? `<a href="${figure.src}" target="_blank" rel="noopener" aria-label="Open full-size image: ${figure.alt} (new tab)">Full size</a>` : ''}
               ${figure.source ? externalLink(figure.source, figure.sourceLabel ?? 'Source figure') : ''}
             </figcaption>
-          </figure>` : ''}
+          </figure>`).join('')}
+          </div>` : ''}
           ${example ? `<figure class="research-figure project-example">
             <pre tabindex="0" aria-label="${example.caption}"><code>${example.lines.join('\n')}</code></pre>
             <figcaption>${example.caption}</figcaption>
@@ -546,20 +556,16 @@ function toolsContent(skillsOpen) {
     const primary = tool.primaryAction && actionAvailable(tool.primaryAction);
     return `<li class="tool-card">
       <p class="meta">${tool.category}</p>
-      <h2 id="tool-${tool.id}" data-outline>${tool.title}</h2>
+      <h2 id="tool-${tool.id}" data-outline>${project ? projectLink(project, tool.title) : tool.title}</h2>
       <p class="tool-status">${tool.status}</p>
       ${tool.preview ? `<img class="tool-preview" src="${tool.preview.src}" alt="${tool.preview.alt}" loading="lazy">` : ''}
       <p>${tool.description}</p>
       ${tool.note ? `<p class="tool-note">${tool.note}</p>` : ''}
-      ${tool.example ? `<details class="tool-example"><summary>${tool.example.label}</summary>
-        <p>${tool.example.description}</p><pre><code>${tool.example.command}</code></pre>
-      </details>` : ''}
       ${tool.technologies.length ? tagList(tool.technologies, { label: 'Tool technologies' }) : ''}
       ${!primary && tool.availability ? `<p class="tool-note">${tool.availability}</p>` : ''}
       <div class="tool-actions">
         ${primary ? toolAction(tool.primaryAction, true) : ''}
-        ${(tool.secondaryActions ?? []).filter(actionAvailable).map(action => toolAction(action)).join('')}
-        ${project ? projectLink(project, tool.projectLabel ?? 'View project') : ''}
+        ${project ? projectLink(project, 'Open project', 'button outline-button') : ''}
       </div>
     </li>`;
   }).join('')}</ul>
@@ -572,9 +578,13 @@ function toolsContent(skillsOpen) {
   </details>`;
 }
 
+function cvUrl(role) {
+  return `./assets/cv/${cvFiles[role]}?v=2026-12-08`;
+}
+
 function cvActions(role, selected = true) {
   const label = roles[role].heading;
-  const href = `./assets/cv/${cvFiles[role]}`;
+  const href = cvUrl(role);
   return `<a href="${href}" target="_blank" rel="noopener"${selected ? ' class="button cv-view"' : ''}
       aria-label="View CV — ${label} (PDF, new tab)">View CV</a>
     <a href="${href}" download${selected ? ' class="button"' : ''}
@@ -595,6 +605,12 @@ function contactContent() {
           </div>`
           : '<p class="contact-pending">Email address pending</p>'}
       </div>
+    </section>
+    <section aria-labelledby="phone-heading">
+      <details id="phone" data-outline="Phone number">
+        <summary id="phone-heading">Phone number</summary>
+        <p>To limit automated scraping, please see <a href="${cvUrl(state.role)}" target="_blank" rel="noopener">my CV (PDF)</a> for my phone number.</p>
+      </details>
     </section>
     <section aria-labelledby="links-heading">
       <h2 id="links-heading" data-outline>Professional profiles</h2>

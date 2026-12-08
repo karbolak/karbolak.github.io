@@ -1,22 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 236" width="640" height="236">
-  <rect width="640" height="236" fill="#f9faf7"/>
-  <g stroke="#42644f" fill="#e7efe8">
-    <rect x="145" y="20" width="350" height="66" rx="6"/>
-    <rect x="22" y="140" width="280" height="76" rx="6"/>
-    <rect x="338" y="140" width="280" height="76" rx="6"/>
-    <path d="M320 86v25H162v29m158-29h158v29" fill="none" stroke-width="2"/>
-    <path d="m157 131 5 9 5-9m306 0 5 9 5-9" fill="none" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="920" viewBox="0 0 600 920" role="img" aria-labelledby="title description">
+  <title id="title">How AMP turns an event draft into an attendance record</title>
+  <desc id="description">A committee drafts an event, the board publishes it, a member books it, and an organiser checks in the ticket. Each step reads or updates records in the same SQLite database. Browsers reach the AMP web app over HTTPS through Caddy. The app checks sessions and permissions, updates SQLite and verifies Stripe callbacks for paid tickets. A separate worker processes queued delivery jobs from SQLite and records delivery outcomes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8z" fill="#6c5952"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #302723; }
+      .heading { font-size: 28px; font-weight: 750; letter-spacing: -.5px; }
+      .label { font-size: 15px; font-weight: 720; letter-spacing: .9px; fill: #7b323a; }
+      .name { font-size: 19px; font-weight: 720; }
+      .detail { font-size: 16px; }
+      .edge-label { font-size: 14px; fill: #5e4d46; }
+      .card { fill: #fffdf9; stroke: #dacbc3; }
+      .wire { fill: none; stroke: #6c5952; stroke-width: 1.8; marker-end: url(#arrow); }
+      .both { marker-start: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="600" height="920" fill="#f8f5f0"/>
+
+  <text class="heading" x="24" y="46">One event, from draft to attendance</text>
+  <text class="label" x="62" y="82">WHAT PEOPLE DO</text>
+  <text class="label" x="310" y="82">WHAT AMP RECORDS</text>
+
+  <g class="card">
+    <rect x="44" y="94" width="532" height="64" rx="8"/>
+    <rect x="44" y="170" width="532" height="64" rx="8"/>
+    <rect x="44" y="246" width="532" height="64" rx="8"/>
+    <rect x="44" y="322" width="532" height="64" rx="8"/>
   </g>
-  <g fill="#28382e" font-family="system-ui,sans-serif" text-anchor="middle">
-    <g font-weight="650" font-size="20">
-      <text x="320" y="47">Association administration</text>
-      <text x="162" y="169">Public website</text>
-      <text x="478" y="169">Email operations</text>
-    </g>
-    <g font-size="15">
-      <text x="320" y="70">Manage content, members and events</text>
-      <text x="162" y="195">Publish pages and events</text>
-      <text x="478" y="195">Queue and deliver event emails</text>
-    </g>
+  <path d="M292 106v40m0 36v40m0 36v40m0 36v40" fill="none" stroke="#dacbc3"/>
+  <path d="M27 126v228" fill="none" stroke="#b8777d" stroke-width="2"/>
+  <g fill="#87343b">
+    <circle cx="27" cy="126" r="13"/>
+    <circle cx="27" cy="202" r="13"/>
+    <circle cx="27" cy="278" r="13"/>
+    <circle cx="27" cy="354" r="13"/>
+  </g>
+  <g text-anchor="middle" font-size="15" font-weight="750">
+    <text x="27" y="131" style="fill:#fff">1</text>
+    <text x="27" y="207" style="fill:#fff">2</text>
+    <text x="27" y="283" style="fill:#fff">3</text>
+    <text x="27" y="359" style="fill:#fff">4</text>
+  </g>
+
+  <g class="name">
+    <text x="62" y="120">Committee drafts</text>
+    <text x="310" y="120">Event draft</text>
+    <text x="62" y="196">Board publishes</text>
+    <text x="310" y="196">Published event</text>
+    <text x="62" y="272">Member books</text>
+    <text x="310" y="272">Registration and ticket</text>
+    <text x="62" y="348">Organiser checks in</text>
+    <text x="310" y="348">Attendance record</text>
+  </g>
+  <g class="detail">
+    <text x="62" y="142">Sets audience and capacity</text>
+    <text x="310" y="142">Stores rules and ticket types</text>
+    <text x="62" y="218">Approves the draft</text>
+    <text x="310" y="218">Appears on site and calendar</text>
+    <text x="62" y="294">Reserves an eligible place</text>
+    <text x="310" y="294">Paid tickets await confirmation</text>
+    <text x="62" y="370">Scans QR or enters code</text>
+    <text x="310" y="370">Feeds reports and points</text>
+  </g>
+
+  <path d="M24 411H576" fill="none" stroke="#d3bdb5"/>
+  <text class="heading" x="24" y="453">What runs behind those steps</text>
+
+  <rect class="card" x="24" y="475" width="552" height="48" rx="8"/>
+  <text class="name" x="300" y="506" text-anchor="middle">Public site · Member portal · Staff workspace</text>
+
+  <rect x="24" y="562" width="552" height="275" rx="12" fill="#f0e7e1" stroke="#d3bdb5"/>
+  <text class="label" x="42" y="586">ASSOCIATION’S AMP INSTALLATION</text>
+
+  <rect x="42" y="602" width="516" height="72" rx="8" fill="#87343b"/>
+  <text class="name" x="58" y="630" style="fill:#fff">AMP web app</text>
+  <text class="detail" x="58" y="654" style="fill:#fff">Checks permissions, applies rules and verifies payments</text>
+
+  <g class="card">
+    <rect x="42" y="724" width="244" height="96" rx="8"/>
+    <rect x="314" y="724" width="244" height="96" rx="8"/>
+    <rect x="24" y="866" width="264" height="38" rx="8"/>
+    <rect x="312" y="866" width="264" height="38" rx="8"/>
+  </g>
+  <text class="name" x="58" y="750">SQLite database</text>
+  <text class="detail" x="58" y="774">Events, tickets, payments</text>
+  <text class="detail" x="58" y="797">Check-ins and queued jobs</text>
+  <text class="name" x="330" y="750">Delivery worker</text>
+  <text class="detail" x="330" y="774">Claims queued jobs and</text>
+  <text class="detail" x="330" y="797">records delivery results</text>
+  <text class="name" x="156" y="892" text-anchor="middle">Stripe Checkout</text>
+  <text class="name" x="444" y="892" text-anchor="middle">Email and web push</text>
+
+  <g class="wire">
+    <path d="M438 527v71"/>
+    <path d="M164 680v38" class="both"/>
+    <path d="M292 785h16" class="both"/>
+    <path d="M436 825v36"/>
+    <path d="M24 885H12V639h24" class="both"/>
+  </g>
+  <g class="edge-label">
+    <text x="450" y="548">HTTPS via Caddy</text>
+    <text x="176" y="705">Reads and writes records</text>
+    <text x="28" y="855">Checkout and signed callbacks</text>
+    <text x="448" y="854">Sends updates</text>
   </g>
 </svg>

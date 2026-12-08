@@ -3,7 +3,7 @@ const portfolioContent = {
     "name": "Kajetan Karbowski",
     "role": "MSc Artificial Intelligence student",
     "affiliation": "University of Groningen",
-    "abstract": "I research how AI systems behave and build tools to put those findings to use. My work spans diffusion models, antenna optimisation, tutoring and student association leadership.",
+    "abstract": "I study where AI models fail and build tools people can use, from evaluating image generation to running a student association.",
     "languages": [
       {
         "language": "Polish",
@@ -214,7 +214,9 @@ const portfolioContent = {
   "projects": [
     {
       "id": "diffgate",
-      "related": ["xai-face-clustering"],
+      "related": [
+        "xai-face-clustering"
+      ],
       "title": "DiffGate — Early Signals Predict Quality in Image Generation",
       "shortTitle": "DiffGate",
       "kind": "Completed thesis · Released Python library and CLI",
@@ -235,19 +237,63 @@ const portfolioContent = {
         "Python packaging",
         "Model evaluation"
       ],
-      "summary": "On 36,600 generations, five denoising steps retained most of the supervised signal for predicting automatically scored image quality.",
+      "summary": "Can an image generator tell which runs are worth finishing? Across 36,600 Stable Diffusion 3.5 Large generations, a model using only the first five of 25 denoising steps reached 0.764 ROC-AUC for predicting above-median HPSv2 scores.",
       "sections": [
         {
           "heading": "Approach",
           "paragraphs": [
-            "My University of Groningen BSc thesis (9.0/10), supervised by Ivo de Jong, tested whether early denoising signals could guide abort decisions. I generated 36,600 images with Stable Diffusion 3.5 Large across 7,320 prompts and five seeds per prompt. Prefix features tracked latent movement and stability, denoiser predictions, classifier-free guidance and update consistency.",
-            "Step five was the checkpoint in a 25-step run. At that point, 20 denoising steps remained. I compared a hand-designed training-free health score with a supervised logistic-regression classifier fitted on labelled generations. DiffGate packages prefix analysis and abort decisions in a Python library and CLI with a generator wrapper, reproducible evaluation and tests."
+            "I generated five images per prompt using different random seeds across 7,320 prompts. At step five I summarised how the latent representation moved, how the denoiser’s predictions changed, and how consistent the updates were. Each completed image was scored with CLIP, HPSv2 and ImageReward.",
+            "I compared a fixed, training-free rule with logistic regression models trained on the same features. For global prediction, each model estimated whether an image would score above the median for a given metric. Cross-validation kept all five seeds for each prompt in the same fold."
           ]
+        },
+        {
+          "heading": "Global detection and seed ranking",
+          "paragraphs": [
+            "HPSv2 showed the largest gain from supervised learning. Its global ROC-AUC rose from 0.593 with the training-free rule to 0.764 with logistic regression after five steps, compared with 0.796 for logistic regression using the full 25-step trajectory.",
+            "Choosing a seed for the same prompt was harder. Differences between prompts accounted for 79–84% of score variation. The supervised HPSv2 model ranked seed pairs correctly 59.1% of the time, against a 50% chance baseline. When choosing one of five seeds, it recovered 29.1% of the score gain between picking a seed at random and always picking the seed with the highest final score. The fixed rule performed near chance on same-prompt ranking."
+          ],
+          "figure": {
+            "src": "assets/research/diffgate/global-quality.png",
+            "width": 2048,
+            "height": 1979,
+            "alt": "Grouped bars compare the handcrafted and supervised scores on global prediction. The supervised score has higher ROC-AUC on CLIP, HPSv2 and ImageReward.",
+            "caption": "Global prediction from five denoising steps. ROC-AUC measures how well each method separates above-median and below-median scores. Figure from the thesis defence.",
+            "fullSize": true
+          },
+          "table": {
+            "caption": "Global ROC-AUC after five steps",
+            "columns": [
+              "Scorer",
+              "Training-free rule",
+              "Logistic regression"
+            ],
+            "rows": [
+              ["CLIP", "0.596", "0.643"],
+              ["HPSv2", "0.593", "0.764"],
+              ["ImageReward", "0.583", "0.672"]
+            ]
+          }
+        },
+        {
+          "heading": "Early-abort trade-off",
+          "paragraphs": [
+            "I replayed the completed trajectories and simulated stopping the lowest-scoring 31% at step five. Each stopped run skipped 20 of its 25 steps. Across all runs, that worked out to 24.8% fewer simulated denoising steps.",
+            "At the same stop rate, the learned policy increased mean ImageReward among retained images by 11.0% relative to the full batch. The fixed rule increased it by 4.8%. These results use automatic scores from one generator. Human preference and wall-clock savings remain open questions."
+          ],
+          "figure": {
+            "src": "assets/research/diffgate/matched-abort.png",
+            "width": 2048,
+            "height": 1332,
+            "alt": "Grouped bars compare changes in CLIP, HPSv2 and ImageReward for the handcrafted and learned policies at a matched 31% simulated abort rate. ImageReward has the largest lift.",
+            "caption": "At a matched 31% stop rate, mean CLIP increased by 1.9% with the learned policy and 1.3% with the rule. Mean HPSv2 increased by 3.8% and 1.3%, respectively. Figure from the thesis defence.",
+            "fullSize": true
+          }
         },
         {
           "heading": "From prefix features to a CLI score",
           "paragraphs": [
-            "After the first few denoising steps, DiffGate summarises the recorded signals into numeric features. The CLI can score a saved feature file without running the generator. Below, the default training-free scorer evaluates the three-feature input from DiffGate’s unit test. The score is an uncalibrated diagnostic."
+            "I packaged the approach in a Python library and CLI. The generator wrapper records early signals and can stop a run at a threshold. The CLI can also evaluate a saved feature file without loading the generation model.",
+            "The browser demo lets you step through the training-free rule and see how changing the threshold affects the decision. The saved features below produce an uncalibrated health score of 57.25."
           ],
           "example": {
             "caption": "Saved input and actual CLI output",
@@ -264,51 +310,15 @@ const portfolioContent = {
               "}"
             ]
           }
-        },
-        {
-          "heading": "Global detection and seed ranking",
-          "paragraphs": [
-            "Five of 25 steps retained most of the supervised signal for predicting above-median scorer values across prompts. The handcrafted score reached approximately 0.58–0.60 ROC-AUC. About 79–84% of variation was between prompts. Within a prompt, the supervised HPSv2 model ranked seed pairs correctly 59.1% of the time and recovered 29.1% of the available best-of-five oracle gain. The handcrafted score did not reliably rank seeds."
-          ],
-          "figure": {
-            "src": "assets/research/diffgate/global-quality.png",
-            "width": 2048,
-            "height": 1979,
-            "alt": "Grouped bars compare the handcrafted and supervised scores on global prediction. The supervised score has higher ROC-AUC on CLIP, HPSv2 and ImageReward.",
-            "caption": "Global quality prediction from the five-step prefix. The learned model had its clearest advantage on HPSv2. Figure from the BSc thesis defence.",
-            "fullSize": true
-          },
-          "table": {
-            "caption": "Prefix-five results and matched simulated abort",
-            "columns": [
-              "Scorer",
-              "ROC-AUC",
-              "Learned lift",
-              "Rule lift"
-            ],
-            "rows": [
-              ["CLIP", "0.643", "+1.9%", "+1.3%"],
-              ["HPSv2", "0.764", "+3.8%", "+1.3%"],
-              ["ImageReward", "0.672", "+11.0%", "+4.8%"]
-            ]
-          }
-        },
-        {
-          "heading": "Early-abort trade-off",
-          "paragraphs": [
-            "In the matched offline simulation, both policies dropped 31% of trajectories after step five, saving about 24.8% of simulated sampling steps. The figure compares automatic scores among retained images at that matched abort rate. The study used one fixed generator and measured neither human ratings nor wall-clock savings."
-          ],
-          "figure": {
-            "src": "assets/research/diffgate/matched-abort.png",
-            "width": 2048,
-            "height": 1332,
-            "alt": "Grouped bars compare changes in CLIP, HPSv2 and ImageReward for the handcrafted and learned policies at a matched 31% simulated abort rate. ImageReward has the largest lift.",
-            "caption": "Offline abort simulation from the BSc thesis defence. Bars show the change in mean automatic score for retained images. The 24.8% figure counts simulated sampling steps.",
-            "fullSize": true
-          }
         }
       ],
-      "repository": "DiffGate"
+      "repository": "DiffGate",
+      "paper": {
+        "title": "Early Signals Predict Quality in Image Generation",
+        "citation": "Kajetan Karbowski · BSc Artificial Intelligence thesis · University of Groningen, 2026 · Supervised by Ivo de Jong",
+        "label": "Read the thesis (PDF)",
+        "url": "./assets/research/diffgate/early-signals-predict-quality-in-image-generation.pdf"
+      }
     },
     {
       "id": "vlf-antenna",
@@ -454,30 +464,181 @@ const portfolioContent = {
         "software",
         "TypeScript",
         "React",
+        "TanStack Start",
+        "SQLite",
         "Docker Compose",
         "Caddy"
       ],
-      "summary": "I designed and developed the Association Management Platform (AMP) and continue to maintain it. It integrates a student association’s public website, administration and email operations. The Polish Student Association Groningen (PSAG) is its first client and production deployment.",
+      "summary": "I built and maintain the Association Management Platform (AMP) so a student association can run its website and day-to-day operations from the same system. The Polish Student Association Groningen (PSAG) is its first production client. The event a committee prepares is the one members register for, organisers check people into, and the board sees in its reports.",
       "action": { "label": "Launch demo", "url": "./amp-demo.html", "preserveView": true },
+      "references": [
+        { "label": "Visit PSAG website", "url": "https://psag.nl/" }
+      ],
       "sections": [
         {
-          "heading": "Production and maintenance",
+          "heading": "The public PSAG website",
           "paragraphs": [
-            "I built the platform with TypeScript and React. It brings public content, member and event administration, and email operations into one product. I maintain the release process, health checks and backups."
+            "Visitors can find upcoming events, search the event archive, browse the calendar or programme, learn about the board and committees, and apply to join. The site also publishes documents, advisor profiles, photo galleries, a moderated sticker map, and community guides and FAQs.",
+            "Editors can compose, preview and publish pages, arrange homepage sections, and control where pages and documents appear. Members can submit Wiki contributions and questions. Editors can request changes, publish revisions, or restore an earlier version. PSAG’s branding, legal pages and site settings are configured for its installation."
+          ],
+          "figures": [
+            {
+              "src": "assets/research/amp/psag-home.webp",
+              "width": 1360,
+              "height": 900,
+              "alt": "The live PSAG homepage with its stork illustration and links to join or find an event",
+              "fullSize": true,
+              "caption": "Live PSAG homepage with the association’s own branding and content."
+            },
+            {
+              "src": "assets/research/amp/psag-events.webp",
+              "width": 1360,
+              "height": 740,
+              "alt": "The live PSAG events page with ticket links, archive access and an upcoming pierogi workshop",
+              "fullSize": true,
+              "caption": "Published events, ticket access and the archive on psag.nl."
+            },
+            {
+              "src": "assets/research/amp/psag-calendar.webp",
+              "width": 1360,
+              "height": 900,
+              "alt": "The live PSAG monthly calendar with published events",
+              "fullSize": true,
+              "caption": "The same association programme displayed on the public calendar."
+            }
+          ]
+        },
+        {
+          "heading": "From event draft to attendance",
+          "paragraphs": [
+            "A committee organiser drafts an event, adds artwork, specifies who can attend, and sets ticket prices and capacity. The board reviews and publishes it to the website and calendar. Members and eligible guests can then book free or paid tickets. Guests can recover receipts, and staff can issue tickets for offline or door sales.",
+            "At the venue, an organiser scans the ticket QR code or enters the code manually. AMP validates the ticket and records attendance. Eligible member check-ins can award points, and organisers can reverse a mistaken check-in while preserving the record. The screenshots below follow one fictional booking through the same server-backed application PSAG uses."
+          ],
+          "figures": [
+            {
+              "src": "assets/research/amp/event-editor.webp",
+              "width": 1360,
+              "height": 900,
+              "alt": "The Friday Social event editor with publishing, ticket and attendance controls",
+              "fullSize": true,
+              "caption": "The organiser sets the event details, audience and ticket rules in the event workspace."
+            },
+            {
+              "src": "assets/research/amp/event-booked.webp",
+              "width": 1360,
+              "height": 900,
+              "alt": "Friday Social’s registration panel showing a confirmed General admission booking",
+              "fullSize": true,
+              "caption": "After booking, the member sees their status on the event page."
+            },
+            {
+              "src": "assets/research/amp/member-ticket.webp",
+              "width": 1360,
+              "height": 790,
+              "alt": "An active Friday Social ticket with a check-in QR code in the member portal",
+              "fullSize": true,
+              "caption": "The ticket stays in the member’s portal until they need it at the door."
+            },
+            {
+              "src": "assets/research/amp/scanner-confirmed.webp",
+              "width": 1360,
+              "height": 750,
+              "alt": "The organiser’s check-in screen confirming that the fictional member was checked in",
+              "fullSize": true,
+              "caption": "Entering the code from that ticket records the member’s attendance."
+            }
+          ]
+        },
+        {
+          "heading": "Membership and the member portal",
+          "paragraphs": [
+            "The board reviews membership applications, manages membership periods, fees, renewals and benefits, and can invite, import or export members. Members can activate or recover their accounts and manage their profile and account settings. The board can look up membership and participation history under scoped access.",
+            "The member portal brings together the digital membership card, benefits, personal calendar, registrations, orders, tasks, points and notices. Members can use attendance points in the rewards shop. The platform also supports transactional email, opt-in web push and links for WhatsApp onboarding. The web app adapts to phones and supports installation with a limited offline fallback."
           ],
           "figure": {
-            "src": "assets/research/amp/workflow.svg",
-            "width": 640,
-            "height": 236,
-            "alt": "Association administration manages content, members and events. It publishes pages and events to the public website and queues event emails.",
-            "caption": "A functional overview of the public publishing and email workflows supported by the platform.",
-            "fullSize": true
+            "src": "assets/research/amp/member-dashboard.webp",
+            "width": 1360,
+            "height": 900,
+            "alt": "The My PSAG dashboard showing a fictional member’s membership status, points, tickets and upcoming events",
+            "fullSize": true,
+            "caption": "My PSAG brings the member’s current status and next actions into one place. This account uses fictional records."
+          }
+        },
+        {
+          "heading": "Committee and board workspaces",
+          "paragraphs": [
+            "Committees can plan programmes, schedule recurring meetings, record attendance, publish minutes and decisions, and assign follow-up tasks. The board manages committee terms and assignments and delegates access to specific tools. For example, an organiser can run check-in while the board retains authority over publication.",
+            "Workspaces also support committee folders and ZIP downloads, personal storage with revocable sharing, event galleries, archives and restores. Administrators manage storage quotas and capacity and can review protected activity records. Support reports can be routed to an issue tracker when configured."
+          ],
+          "figures": [
+            {
+              "src": "assets/research/amp/manage.webp",
+              "width": 1360,
+              "height": 900,
+              "alt": "The Manage PSAG dashboard with finance, programme and membership tools",
+              "fullSize": true,
+              "caption": "The Manage workspace gives staff access to the tools available to their role."
+            },
+            {
+              "src": "assets/research/amp/content.webp",
+              "width": 1360,
+              "height": 900,
+              "alt": "The AMP content workspace with page creation and About and Community settings",
+              "fullSize": true,
+              "caption": "Editors manage published pages and where they appear on the website."
+            },
+            {
+              "src": "assets/research/amp/meetings.webp",
+              "width": 1360,
+              "height": 900,
+              "alt": "The committee meetings workspace showing scheduled planning meetings",
+              "fullSize": true,
+              "caption": "Organisers can move from a meeting schedule to agendas, attendance, minutes and tasks."
+            },
+            {
+              "src": "assets/research/amp/storage.webp",
+              "width": 1360,
+              "height": 900,
+              "alt": "The AMP storage workspace with shared boxes, personal boxes, archives and allowances",
+              "fullSize": true,
+              "caption": "Shared and personal files are managed alongside committee storage allowances."
+            }
+          ]
+        },
+        {
+          "heading": "Payments, merchandise and reporting",
+          "paragraphs": [
+            "Paid tickets and merchandise use Stripe Checkout. AMP uses signed payment callbacks to confirm purchases, issue tickets or order receipts, and keep the finance ledger in sync. Finance staff can review refunds, reconcile card payments against provider records, and reconcile offline and door sales. Merchandise has variants, stock and collection status. The rewards store tracks stock and debits points when members redeem items.",
+            "The board can analyse membership, sign-ups, registrations, attendance and payments and export data for reporting. Check-in feeds participation reporting directly from the registration it was recorded against."
+          ],
+          "figure": {
+            "src": "assets/research/amp/analytics.webp",
+            "width": 1360,
+            "height": 900,
+            "alt": "The Association analytics workspace with membership counts, filters and event and payment tabs",
+            "fullSize": true,
+            "caption": "The board can track participation and membership from records already created in the platform. This view uses synthetic figures."
+          }
+        },
+        {
+          "heading": "Architecture and operations",
+          "paragraphs": [
+            "AMP runs as one configured installation per association. The web app uses TypeScript, React and TanStack Start on Node. Better Auth manages sessions, and server-side checks govern access to records and actions. SQLite keeps membership, registration, finance, history and queued delivery records. Media can live on disk or in S3-compatible storage.",
+            "A separate worker picks up delivery jobs and records their status. I maintain the Docker Compose deployment behind Caddy, with versioned container releases, explicit schema migrations, health checks, telemetry, maintenance controls and encrypted backup and recovery. The recovery tooling covers both SQLite snapshots and private media."
+          ],
+          "figure": {
+            "src": "assets/research/amp/architecture.svg",
+            "width": 700,
+            "height": 512,
+            "alt": "AMP runtime diagram showing browser requests through Caddy, the web process and SQLite, signed Stripe webhooks, and the delivery worker.",
+            "fullSize": true,
+            "caption": "The web process records event publication, registration and check-in in SQLite. It verifies Stripe webhooks before issuing paid tickets. A separate worker reads delivery jobs from the same database and stores the results."
           }
         },
         {
           "heading": "Try AMP",
           "paragraphs": [
-            "Try publishing an event, booking a ticket and checking it in at the fictional Lumen Campus Society. The demo keeps changes in your browser and simulates payments and message delivery."
+            "Launch the browser demo as a visitor, member, committee organiser or board publisher at the fictional Lumen Campus Society. You can try publishing an event, booking a ticket and checking it in. The demo stores changes in your browser and simulates payments and message delivery. <a href=\"./tools/amp/coverage.html\">See the demo capability guide</a>."
           ]
         }
       ]
@@ -1043,8 +1204,9 @@ const portfolioContent = {
     {
       "id": "amp",
       "category": "Product",
+      "description": "Publish the association website, review memberships and run events from committee draft through QR check-in. The platform also covers meetings, payments, merchandise and reporting.",
+      "note": "The guided demo uses fictional data.",
       "project": "amp",
-      "projectLabel": "View project",
       "perspectives": { "research": 10, "ai-ml": 10, "engineering": 30, "teaching": 10 },
       "priority": 30
     },
@@ -1056,15 +1218,8 @@ const portfolioContent = {
       "status": "Released",
       "technologies": ["Python", "CLI", "Diffusion models", "Stable Diffusion 3.5"],
       "note": "The training-free mode scores trajectory signals with a hand-designed rule. The supervised mode uses a saved predictor and requires exported model artifacts.",
-      "example": {
-        "label": "CLI example",
-        "description": "Score saved features after installing DiffGate from the repository.",
-        "command": "diffgate score-features --features outputs/example/features.json"
-      },
       "primaryAction": { "label": "Launch demo", "url": "./tools/diffgate/", "preserveView": true },
-      "secondaryActions": [{ "label": "View repository", "url": "https://github.com/karbolak/DiffGate" }],
       "project": "diffgate",
-      "projectLabel": "View research project",
       "perspectives": { "research": 30, "ai-ml": 30, "engineering": 20, "teaching": 20 },
       "priority": 20
     },
@@ -1076,9 +1231,8 @@ const portfolioContent = {
       "status": "Implemented and tested",
       "technologies": ["Multi-agent systems", "Reinforcement learning", "Python", "JavaScript"],
       "note": "The browser replays saved episodes. Each episode illustrates one outcome from a wider evaluation.",
-      "primaryAction": { "label": "Launch explorer", "url": "./tools/wildfire/", "preserveView": true },
+      "primaryAction": { "label": "Launch demo", "url": "./tools/wildfire/", "preserveView": true },
       "project": "wildfire",
-      "projectLabel": "View research project",
       "perspectives": { "research": 20, "ai-ml": 20, "teaching": 30 },
       "priority": 10
     }
